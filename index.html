@@ -8,14 +8,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="家計簿">
-<meta name="theme-color" content="#0A84FF">
+<meta name="theme-color" content="#F3F7F5">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <script>
 (function () {
   try {
     var THEME_KEY = "kakeibo_theme_pref";
-    var THEME_COLORS = { light: "#0A84FF", dark: "#000000" };
+    var THEME_COLORS = { light: "#F3F7F5", dark: "#101614" };
     var mql = window.matchMedia("(prefers-color-scheme: dark)");
     function resolveTheme(pref) {
       if (pref === "light" || pref === "dark") return pref;
@@ -61,78 +61,69 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
+  /* v2026.12.02a: 単語帳 v2026.11.17 と同じシリーズのUI。ブランド色は緑 #1EA981 */
   :root, [data-theme="light"] {
-    --bg: #F2F2F7;
+    --bg: #F3F7F5;
     --card: #FFFFFF;
-    --accent: #0A84FF;
-    --accent2: #35A7FF;
-    --header-grad-1: #35A7FF;
-    --header-grad-2: #0A84FF;
-    --text: #1C1C1E;
-    --sub: #6E6E73;
-    --danger: #E5372C;
-    --border-color: #E5E5EA;
-    --divider-color: #EFEFF4;
-    --surface-soft: #F2F2F7;
-    --chip-bg: rgba(10,132,255,0.10);
-    --chip-border: rgba(10,132,255,0.28);
-    --danger-soft-bg: #FFF0F0;
-    --danger-soft-border: #FFD6D6;
-    --del-soft-bg: #FFE5E5;
-    --success-soft-bg: #E6F9ED;
-    --success-soft-border: #B9EBCB;
-    --info-soft-bg: #EAF3FF;
-    --info-soft-border: #CFE4FF;
-    --warn-soft-bg: #FFF8F0;
-    --warn-soft-border: #FFE3C6;
-    --modal-overlay: rgba(0,0,0,0.4);
+    --text: #1F2A26;
+    --sub: #6B7A75;
+    --border-color: #E7EEEA;
+    --divider-color: #EFF3F1;
+    --accent: #1EA981;
+    --accent2: #148F7A;
+    --grad-a: #148F7A;
+    --grad-b: #1EA981;
+    --on-accent: #FFFFFF;
+    --tile-active-bg: #148F7A;
+    --surface-soft: #F6F9F7;
+    --soft-bg: #E8F7F1;
+    --danger: #E05555;
+    --danger-soft-bg: #FDECEC;
+    --warn-soft-bg: #FFF8EC;
+    --warn-soft-border: #F6E2BD;
+    --modal-overlay: rgba(16,22,20,0.45);
     --tabbar-bg: #FFFFFF;
-    --tabbar-border: #E5E5EA;
-    --tab-pill-bg: rgba(10,132,255,0.12);
-    --on-accent2: #FFFFFF;
-    --radius-lg: 24px;
-    --radius: 22px;
-    --radius-md: 12px;
+    --tabbar-border: #E7EEEA;
+    --tab-pill-bg: #EEF2F0;
+    --shadow: 0 8px 24px rgba(31,26,46,0.08);
+    --tabbar-shadow: 0 10px 28px rgba(31,26,46,0.16);
+    --radius-card: 18px;
+    --radius-btn: 14px;
+    --radius-tile: 14px;
     --radius-sm: 10px;
     --space: 14px;
     --space-sm: 8px;
-    --font-label: 13px;
-    --font-base: 16px;
-    --font-lg: 20px;
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
     --safe-l: env(safe-area-inset-left, 0px);
     --safe-r: env(safe-area-inset-right, 0px);
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
   }
   html[data-theme="dark"] {
-    --bg: #000000;
-    --card: #1C1E22;
-    --accent: #0A84FF;
-    --accent2: #35A7FF;
-    --header-grad-1: #35A7FF;
-    --header-grad-2: #0A84FF;
-    --text: #F2F2F7;
-    --sub: #98989F;
-    --danger: #FF453A;
-    --border-color: rgba(255,255,255,0.12);
-    --divider-color: rgba(255,255,255,0.08);
-    --surface-soft: #2C2C2E;
-    --chip-bg: rgba(10,132,255,0.18);
-    --chip-border: rgba(10,132,255,0.45);
-    --danger-soft-bg: rgba(255,69,58,0.12);
-    --danger-soft-border: rgba(255,69,58,0.35);
-    --del-soft-bg: rgba(255,69,58,0.16);
-    --success-soft-bg: rgba(48,209,88,0.14);
-    --success-soft-border: rgba(48,209,88,0.4);
-    --info-soft-bg: rgba(99,160,230,0.16);
-    --info-soft-border: rgba(99,160,230,0.4);
-    --warn-soft-bg: rgba(255,183,107,0.14);
-    --warn-soft-border: rgba(255,183,107,0.4);
+    --bg: #101614;
+    --card: #1A2220;
+    --text: #E8EEEB;
+    --sub: #9AA8A3;
+    --border-color: rgba(255,255,255,0.10);
+    --divider-color: rgba(255,255,255,0.07);
+    --accent: #3CC9A0;
+    --accent2: #5AD0B3;
+    --grad-a: #148F7A;
+    --grad-b: #1EA981;
+    --on-accent: #0E1F19;
+    --tile-active-bg: #3CC9A0;
+    --surface-soft: #212A27;
+    --soft-bg: #14201C;
+    --danger: #F07C7C;
+    --danger-soft-bg: rgba(240,124,124,0.14);
+    --warn-soft-bg: rgba(231,177,105,0.12);
+    --warn-soft-border: rgba(231,177,105,0.35);
     --modal-overlay: rgba(0,0,0,0.6);
-    --tabbar-bg: #1C1E22;
-    --tabbar-border: rgba(255,255,255,0.08);
-    --tab-pill-bg: rgba(10,132,255,0.18);
-    --on-accent2: #FFFFFF;
+    --tabbar-bg: #1A2220;
+    --tabbar-border: rgba(255,255,255,0.10);
+    --tab-pill-bg: #2A3330;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+    --tabbar-shadow: 0 10px 28px rgba(0,0,0,0.45);
   }
   * { box-sizing: border-box; }
   html, body {
@@ -143,13 +134,16 @@
     touch-action: manipulation;
     background: var(--bg);
     color: var(--text);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  button, a, input, select, textarea, label, [role="button"] {
-    touch-action: manipulation;
-  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button, a, input, select, textarea, label, [role="button"] { touch-action: manipulation; }
+  button { cursor: pointer; }
+  .num, .tnum { font-variant-numeric: tabular-nums; }
   #app {
     max-width: 480px;
     margin: 0 auto;
@@ -157,689 +151,406 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding-bottom: calc(88px + var(--safe-b));
+    padding-bottom: calc(96px + var(--safe-b));
     padding-left: var(--safe-l);
     padding-right: var(--safe-r);
   }
+
+  /* ---- ヘッダー（フラット・左テキスト・右に線の歯車） ---- */
   header.topbar {
     position: sticky; top: 0; z-index: 10;
     background: var(--bg);
     color: var(--text);
-    padding: calc(10px + var(--safe-t)) 14px 10px;
+    padding: calc(12px + var(--safe-t)) 16px 12px 20px;
     border-bottom: 1px solid var(--divider-color);
   }
-  .topbar .title-wrap {
-    flex: 1 1 auto; min-width: 0;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+  .topbar .title-wrap { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .topbar-title {
+    min-width: 0; max-width: 100%;
+    font-size: 18px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3;
+    color: var(--text); text-align: left;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .topbar .title-cap {
-    font-size: 9px; font-weight: 600; letter-spacing: 0.28em; text-indent: 0.28em;
-    color: var(--accent); line-height: 1;
-  }
-  .topbar-spacer { flex: none; width: 38px; }
-  .topbar-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-width: 0;
-  }
-  .topbar-title {
-    min-width: 0;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    line-height: 1.25;
-    text-align: center;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    margin-top: 3px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sub); line-height: 1.3;
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   header.topbar .icon-btn {
-    flex: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: var(--sub);
-    background: var(--card);
-    box-shadow: none;
-    border: 1px solid var(--divider-color);
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
+    flex: none; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; color: var(--sub);
+    background: transparent; border: 1px solid transparent; padding: 0; margin: 0;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
   }
-  header.topbar .icon-btn svg { width: 18px; height: 18px; }
-  header.topbar .icon-btn[aria-pressed="true"] { color: var(--accent); background: var(--chip-bg); }
-  .view-title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0 0 12px;
-    min-width: 0;
-  }
-  .view-title-row .section-title { margin: 0; flex: 1; min-width: 0; }
-  .view-title-row #settingsBackBtn {
-    width: auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    padding: 8px 14px;
-    margin: 0;
-    min-height: 36px;
-    font-size: 14px;
-  }
-  main { flex: 1; padding: 12px; min-width: 0; }
+  header.topbar .icon-btn svg { width: 20px; height: 20px; stroke-width: 1.8; }
+  header.topbar .icon-btn[aria-pressed="true"] { background: var(--soft-bg); color: var(--accent); border-color: var(--border-color); }
+
+  main { flex: 1; padding: 16px 12px; min-width: 0; }
   .screen { display: none; }
   .screen.active { display: block; }
 
   .card {
     background: var(--card);
-    border-radius: var(--radius);
-    padding: var(--space);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    padding: 16px;
     margin-bottom: var(--space);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 6px 20px rgba(0,0,0,0.05);
-    border: 1px solid var(--divider-color);
     min-width: 0;
   }
+  .card.compact { padding: 12px 14px; }
 
+  .view-title { margin: 4px 2px 10px; font-size: 16px; font-weight: 700; color: var(--text); }
+  .section-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .section-sub { font-size: 12px; color: var(--sub); }
+  .view-title-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 0 2px 12px; min-width: 0;
+  }
+  .view-title-row .view-title { margin: 0; flex: 1; min-width: 0; font-size: 18px; }
+
+  /* ---- ボタン階層 ---- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 16px;
+    border-radius: var(--radius-btn); border: 1px solid var(--border-color);
+    background: var(--card); color: var(--text);
+    font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center;
+    white-space: nowrap; margin: 0;
+  }
+  .btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn.block { display: flex; width: 100%; }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+    color: #FFFFFF; border: none; font-weight: 700;
+    box-shadow: 0 6px 16px rgba(20,143,122,0.28);
+  }
+  .btn.primary.lg { min-height: 52px; font-size: 17px; }
+  .btn.accent { color: var(--accent2); }
+  html[data-theme="dark"] .btn.accent { color: var(--accent); }
+  .btn.danger { color: var(--danger); }
+  .btn.danger-fill { background: var(--danger-soft-bg); border-color: transparent; color: var(--danger); }
+  .btn[disabled] { opacity: .5; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+
+  .icon-only {
+    flex: none; width: 32px; height: 32px; padding: 0; margin: 0;
+    display: inline-grid; place-items: center;
+    border-radius: 10px; border: 1px solid var(--border-color);
+    background: transparent; color: var(--sub);
+  }
+  .icon-only svg { width: 16px; height: 16px; }
+  .icon-only.del { color: var(--danger); }
+
+  /* ---- フォーム ---- */
   label.field-label {
-    display: block;
-    font-size: var(--font-label);
-    color: var(--sub);
-    margin-bottom: 6px;
-    font-weight: bold;
+    display: block; font-size: 13px; color: var(--sub);
+    margin-bottom: 6px; font-weight: 600;
   }
-
   input[type="date"], input[type="text"], input[type="number"], input[type="time"], input[type="password"], select {
-    width: 100%;
-    min-width: 0;
-    padding: 12px;
-    font-size: var(--font-base);
-    text-align: left;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
+    width: 100%; min-width: 0; min-height: 46px;
+    padding: 10px 12px;
+    font-size: 16px; text-align: left;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
     background: var(--surface-soft);
     color: var(--text);
     margin-bottom: var(--space);
-    -webkit-appearance: none;
-    appearance: none;
+    -webkit-appearance: none; appearance: none;
   }
   input:focus, select:focus { outline: none; border-color: var(--accent); background: var(--card); }
-
   input[type="date"]::-webkit-date-and-time-value,
-  input[type="time"]::-webkit-date-and-time-value {
-    text-align: left;
-  }
-
+  input[type="time"]::-webkit-date-and-time-value { text-align: left; }
   .field-row.two-col {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-sm);
-    margin-bottom: var(--space);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-sm); margin-bottom: var(--space);
   }
   .field-row.two-col .field-col { min-width: 0; }
-  .field-row.two-col input { margin-bottom: 0; }
+  .field-row.two-col input, .field-row.two-col select { margin-bottom: 0; }
   @media (max-width: 360px) {
     #inputEditCard .field-row.two-col { grid-template-columns: minmax(0, 1fr); }
   }
-
-  .amount-field {
-    position: relative;
-    min-width: 0;
-    margin-bottom: var(--space);
-  }
+  .amount-field { position: relative; min-width: 0; margin-bottom: var(--space); }
   .amount-field .yen-sign {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--accent);
-    pointer-events: none;
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; font-weight: 700; color: var(--accent); pointer-events: none;
   }
   .amount-field input#amount,
   .amount-field input#subAmount,
   .amount-field input#subPlanCustomAmount {
-    padding-left: 36px;
-    font-size: 24px;
-    font-weight: bold;
+    padding-left: 38px; min-height: 58px;
+    font-size: 28px; font-weight: 800; letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
     margin-bottom: 0;
-    background: var(--chip-bg);
-    border-color: var(--chip-border);
+    background: var(--soft-bg);
+    border-color: transparent;
   }
+  .amount-field input#subAmount { min-height: 48px; font-size: 20px; font-weight: 700; }
+  .amount-field input:focus { border-color: var(--accent); }
 
-  .btn-group {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-    gap: var(--space-sm);
-    margin-bottom: var(--space);
+  /* ---- 3列タイル（単語帳の .chip-row / .chip） ---- */
+  .chip-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; width: 100%; }
+  .chip {
+    min-width: 0; width: 100%; min-height: 64px;
+    border: 1px solid var(--border-color);
+    background: var(--card); color: var(--text);
+    border-radius: var(--radius-tile);
+    padding: 8px 6px; margin: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    text-align: center; font-size: 14px; font-weight: 700; line-height: 1.2;
   }
-  #payMethodGroup {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  #listViewToggle {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .choice-btn {
-    min-width: 0;
-    padding: 12px 10px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--border-color);
-    background: var(--surface-soft);
-    font-size: 15px;
-    text-align: center;
-    cursor: pointer;
-    user-select: none;
-  }
-  .choice-btn.selected {
-    border-color: var(--accent);
-    background: var(--chip-bg);
-    font-weight: bold;
-  }
+  .chip .rest { display: block; font-size: 11px; font-weight: 600; color: var(--sub); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .chip.selected { background: var(--tile-active-bg); border-color: var(--tile-active-bg); color: var(--on-accent); }
+  .chip.selected .rest { color: var(--on-accent); opacity: .85; }
+  .chip-row.small .chip { min-height: 52px; font-size: 14px; }
 
-  #addBtn, #launchShortcutBtn, #subSaveBtn, #subPlanAddBtn {
-    display: block;
-    width: 100%;
-    padding: 18px;
-    font-size: var(--font-lg);
-    font-weight: bold;
-    color: #fff;
-    background: linear-gradient(135deg, var(--header-grad-1), var(--header-grad-2));
-    border: none;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 4px 12px rgba(30,169,129,0.35);
-    cursor: pointer;
-    margin-top: 4px;
-  }
-  #addBtn:active, #launchShortcutBtn:active, #subSaveBtn:active, #subPlanAddBtn:active { transform: scale(0.98); }
+  /* セグメント（単語帳の .seg） */
+  .seg { display: flex; border: 1px solid var(--border-color); border-radius: 14px; padding: 4px; gap: 4px; background: var(--card); }
+  .seg-btn { flex: 1; min-width: 0; min-height: 40px; border-radius: 10px; border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 600; margin: 0; padding: 0 6px; }
+  .seg-btn.selected { background: var(--tab-pill-bg); color: var(--accent); }
+  html:not([data-theme="dark"]) .seg-btn.selected { color: var(--accent2); }
 
-  .sub-add-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    border-radius: var(--radius-md);
-    border: none;
-    background: linear-gradient(135deg, var(--header-grad-1), var(--header-grad-2));
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(10,132,255,0.35);
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-bottom: var(--space);
-  }
-  .sub-add-btn:active { transform: scale(0.98); }
+  /* ---- 入力画面 ---- */
+  .launcher-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .launcher-row .launcher-text { flex: 1 1 150px; min-width: 0; }
+  .launcher-row .section-title { margin: 0; font-size: 14px; }
+  .launcher-desc { color: var(--sub); font-size: 12px; margin: 2px 0 0; }
+  .launcher-row .btn { flex: none; }
+  .edit-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--space); }
+  .edit-header-row .section-title { margin: 0; }
+  #inputEditCard { scroll-margin-top: calc(84px + var(--safe-t)); }
+  #addBtn { margin-top: 4px; }
 
-  .sub-picker-top-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: var(--space);
-  }
-  .sub-picker-top-row .choice-btn { flex: 1 1 auto; }
-
-  .genre-chip-row {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-  }
-  .genre-chip {
-    flex: 0 0 auto;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 2px solid var(--border-color);
-    background: var(--surface-soft);
-    font-size: 13px;
-    white-space: nowrap;
-    cursor: pointer;
-    user-select: none;
-  }
-  .genre-chip.active {
-    border-color: var(--accent);
-    background: var(--chip-bg);
-    font-weight: bold;
-  }
-
-  .svc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .svc-card {
-    min-width: 0;
-    background: var(--surface-soft);
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    padding: 10px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    text-align: center;
-    cursor: pointer;
-  }
-  .svc-card:active { transform: scale(0.97); }
-  .svc-logo {
-    flex: 0 0 auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-weight: bold;
-    font-size: 15px;
-  }
-  .svc-name { font-size: 12px; font-weight: bold; overflow-wrap: anywhere; line-height: 1.3; }
-  .svc-genre { font-size: 10px; color: var(--sub); }
-
-  .svc-plan-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: var(--space);
-    min-width: 0;
-  }
-  .svc-plan-head .svc-logo { width: 52px; height: 52px; font-size: 18px; }
-  .svc-plan-head .svc-plan-name { font-size: 17px; font-weight: bold; overflow-wrap: anywhere; min-width: 0; }
-
-  .plan-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 12px 10px;
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    margin-bottom: 8px;
-    cursor: pointer;
-    min-width: 0;
-  }
-  .plan-item.selected { border-color: var(--accent); background: var(--chip-bg); }
-  .plan-item-left { min-width: 0; flex: 1 1 auto; }
-  .plan-item-name { font-size: 14px; font-weight: bold; overflow-wrap: anywhere; }
-  .plan-item-cycle { font-size: 12px; color: var(--sub); margin-top: 2px; }
-  .plan-item-price { font-weight: bold; font-size: 14px; white-space: nowrap; flex: 0 0 auto; }
-
-  .trial-toggle-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: var(--space);
-    font-size: 15px;
-  }
-  .trial-toggle-row input[type="checkbox"] { width: 18px; height: 18px; margin: 0; }
-
+  /* ---- タブバー ---- */
   .tabbar {
     position: fixed;
     bottom: calc(8px + var(--safe-b));
     left: calc(12px + var(--safe-l));
     right: calc(12px + var(--safe-r));
-    max-width: 456px;
-    margin: 0 auto;
-    display: flex;
-    gap: 4px;
+    max-width: 456px; margin: 0 auto;
+    display: flex; gap: 2px;
     background: var(--tabbar-bg);
     border: 1px solid var(--tabbar-border);
     border-radius: 28px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+    box-shadow: var(--tabbar-shadow);
     z-index: 20;
     padding: 6px;
   }
+  .tabbar.is-hidden { display: none; }
   .tab-btn {
-    flex: 1;
-    min-height: 48px;
-    padding: 6px 2px 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 11px;
-    color: var(--sub);
-    border: none;
-    border-radius: 20px;
-    background: none;
-    cursor: pointer;
+    flex: 1; min-width: 0; min-height: 48px; padding: 4px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 11px; font-weight: 600; line-height: 1.1;
+    color: var(--sub); border: none; border-radius: 20px; background: none;
   }
-  .tab-btn .icon { display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
-  .tab-btn .icon svg { width: 21px; height: 21px; display: block; }
-  .tab-btn.active { color: var(--accent); font-weight: bold; background: var(--tab-pill-bg); }
+  .tab-btn .icon { display: flex; align-items: center; justify-content: center; }
+  .tab-btn .icon svg { width: 22px; height: 22px; display: block; }
+  .tab-btn.active { color: var(--accent); background: var(--tab-pill-bg); }
+  html:not([data-theme="dark"]) .tab-btn.active { color: var(--accent2); }
 
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    min-width: 8px;
-    border-radius: 50%;
-    margin-right: 6px;
-    vertical-align: middle;
-  }
+  .dot { display: inline-block; width: 8px; height: 8px; min-width: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; flex: none; }
 
-  .month-switch {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
+  /* ---- 月の切替（控えめ） ---- */
+  .month-nav { display: flex; align-items: center; gap: 4px; margin: -4px -4px 10px; min-width: 0; }
+  .month-nav .nav-btn {
+    flex: none; width: 36px; height: 36px; padding: 0; margin: 0;
+    display: grid; place-items: center; border-radius: 10px;
+    border: none; background: transparent; color: var(--sub);
   }
-  .month-switch button {
-    background: var(--card);
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 8px 14px;
-    font-size: 16px;
-    color: var(--text);
-    cursor: pointer;
-    flex: 0 0 auto;
-  }
-  .month-switch .month-label {
-    font-size: 17px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-  }
+  .month-nav .month-label { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .month-nav .month-label.left { text-align: left; flex: 0 1 auto; padding: 0 2px; }
+  .month-nav .spacer { flex: 1 1 auto; }
 
-  #monthTotal, #subMonthly, #subYearly {
-    font-size: 26px;
-    font-weight: bold;
-    color: var(--accent);
-    text-align: center;
-    margin: 6px 0;
-  }
-  .total-sub { text-align: center; color: var(--sub); font-size: 12px; margin-bottom: 4px; }
+  /* ---- ステータスカード（単語帳 #homeCard 型） ---- */
+  .stat-top { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat-cell { flex: 1 1 0; min-width: 0; background: var(--soft-bg); border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .stat-cell .num { font-size: clamp(19px, 6.2vw, 24px); font-weight: 800; color: var(--accent); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html:not([data-theme="dark"]) .stat-cell .num { color: var(--accent2); }
+  .stat-cell .num.up { color: var(--danger); }
+  .stat-cell .lbl { font-size: 12px; color: var(--sub); font-weight: 600; }
+  .bar-track { height: 10px; border-radius: 8px; background: var(--soft-bg); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); border-radius: 8px; transition: width .45s var(--ease-out); }
+  .bar-fill.over { background: linear-gradient(135deg, #D9534F, #E87C6C); }
+  .stat-note { font-size: 13px; color: var(--sub); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .stat-note b { color: var(--text); font-weight: 700; }
+  .stat-meta { font-size: 11px; color: var(--sub); margin-top: 2px; }
+  .review-btn { margin-top: 12px; }
 
-  .list-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 12px 8px;
-    border-bottom: 1px solid var(--divider-color);
-    min-width: 0;
+  /* ---- 一覧の行 ---- */
+  .day-card { padding: 6px 14px 4px; }
+  .day-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    padding: 10px 0 8px; border-bottom: 1px solid var(--divider-color);
   }
+  .day-head-date { font-size: 14px; font-weight: 700; color: var(--text); min-width: 0; }
+  .day-head-total { font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .day-head-total b { color: var(--text); font-weight: 800; }
+
+  .list-item { border-bottom: 1px solid var(--divider-color); min-width: 0; }
   .list-item:last-child { border-bottom: none; }
-  .li-left { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
-  .li-item { font-weight: bold; font-size: 15px; overflow-wrap: anywhere; }
-  .li-meta { font-size: 12px; color: var(--sub); overflow-wrap: anywhere; }
+  .li-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; min-width: 0; }
+  .li-left { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+  .li-item { font-weight: 600; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .li-meta { font-size: 12px; color: var(--sub); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .li-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent2); background: var(--soft-bg); border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
+  html[data-theme="dark"] .li-tag { color: var(--accent); }
   .li-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
-  .li-amount { font-weight: bold; font-size: 16px; white-space: nowrap; text-align: right; }
+  .li-amount { font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+  .li-amount small { font-size: 11px; font-weight: 600; color: var(--sub); margin-left: 1px; }
   .li-actions { display: flex; flex: 0 0 auto; gap: 4px; }
-  .li-actions button {
-    border: none;
-    background: var(--surface-soft);
-    color: var(--text);
-    border-radius: var(--radius-sm);
-    padding: 4px 6px;
-    font-size: 12px;
-    margin: 0;
-    cursor: pointer;
-    white-space: nowrap;
-    flex: 0 0 auto;
-  }
-  .li-actions .del-btn { background: var(--del-soft-bg); }
-  #dailyList .list-item { padding: 12px 6px; }
   #dailyList .li-amount { min-width: 4.5em; }
+  .li-detail { display: none; padding: 0 0 10px; font-size: 13px; color: var(--sub); }
+  .list-item.open .li-detail { display: block; }
+  .list-item.open .li-item, .list-item.open .li-meta { white-space: normal; overflow-wrap: anywhere; }
+  .li-detail dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; background: var(--surface-soft); border-radius: 10px; padding: 8px 10px; }
+  .li-detail dt { font-weight: 600; }
+  .li-detail dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
 
-  .empty-msg {
-    text-align: center;
-    color: var(--sub);
-    padding: 30px 0;
-    font-size: 14px;
-  }
+  .empty-msg { text-align: center; color: var(--sub); padding: 28px 0; font-size: 14px; }
 
-  table.summary-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    margin-top: 8px;
-  }
-  table.summary-table th, table.summary-table td {
-    padding: 8px 4px;
-    text-align: left;
-    border-bottom: 1px solid var(--divider-color);
-  }
-  table.summary-table th { color: var(--sub); font-size: 12px; }
-  table.summary-table td.num { text-align: right; font-weight: bold; }
+  /* カテゴリ内訳のバー（週別・月別） */
+  .bar-row { margin-bottom: 12px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-row .bar-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; margin-bottom: 5px; min-width: 0; }
+  .bar-row .bar-label .nm { color: var(--text); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-row .bar-label .vv { color: var(--sub); flex: none; font-variant-numeric: tabular-nums; }
+  .bar-row .bar-label .vv b { color: var(--text); font-weight: 700; }
+  .bar-row .bar-track { height: 8px; }
+  .bar-row .bar-fill { background: var(--bar-color, var(--accent)); }
+  .week-card .bars { padding: 10px 0 6px; }
 
-  .chart-wrap {
-    position: relative;
-    height: 220px;
-    margin: 10px auto;
-  }
+  table.summary-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  table.summary-table th, table.summary-table td { padding: 8px 4px; text-align: left; border-bottom: 1px solid var(--divider-color); }
+  table.summary-table th { color: var(--sub); font-size: 12px; font-weight: 600; }
+  table.summary-table td.num { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.summary-table tr.total td { font-weight: 700; border-bottom: none; }
 
-  .section-title {
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 8px;
+  /* ---- 集計 ---- */
+  .chart-wrap { position: relative; height: 210px; margin: 6px auto 4px; }
+  .chart-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; text-align: center;
   }
+  .chart-center .num { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .chart-center .lbl { font-size: 11px; color: var(--sub); font-weight: 600; }
+  #statsModeSeg { margin-bottom: 12px; }
 
-  .launcher-desc {
-    color: var(--sub);
-    font-size: 13px;
-    text-align: center;
-    margin: 4px 0 var(--space);
-    box-sizing: border-box;
-  }
+  /* ---- サブスク ---- */
+  .sub-hero { text-align: center; }
+  .sub-hero .lbl { font-size: 12px; color: var(--sub); font-weight: 600; }
+  #subMonthly { font-size: 30px; font-weight: 800; color: var(--accent2); line-height: 1.25; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  html[data-theme="dark"] #subMonthly { color: var(--accent); }
+  .sub-yearly-row { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--sub); background: var(--surface-soft); border-radius: 999px; padding: 3px 12px; }
+  #subYearly { font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  #subFormCard .form-sub-title { font-size: 13px; font-weight: 700; color: var(--sub); margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid var(--divider-color); }
+  #subAddBtn { margin-bottom: 0; }
+  .sub-picker-top-row { display: flex; gap: 8px; margin-bottom: var(--space); flex-wrap: wrap; }
 
-  .edit-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space);
+  .genre-chip-row { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; margin-bottom: 10px; }
+  .genre-chip {
+    flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border-color); background: var(--card);
+    font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; user-select: none;
   }
-  .edit-header-row #cancelEditBtn {
-    width: auto;
-    margin-bottom: 0;
-    padding: 8px 14px;
-    font-size: 13px;
+  .genre-chip.active { background: var(--tile-active-bg); border-color: var(--tile-active-bg); color: var(--on-accent); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .svc-card {
+    min-width: 0; background: var(--card); border: 1px solid var(--border-color); border-radius: var(--radius-tile);
+    padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; cursor: pointer;
   }
+  .svc-logo { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px; }
+  .svc-name { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; }
+  .svc-genre { font-size: 10px; color: var(--sub); }
+  .svc-plan-head { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space); min-width: 0; }
+  .svc-plan-head .svc-logo { width: 52px; height: 52px; font-size: 18px; }
+  .svc-plan-head .svc-plan-name { font-size: 17px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+  .plan-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-tile);
+    margin-bottom: 8px; cursor: pointer; min-width: 0;
+  }
+  .plan-item.selected { border-color: var(--accent); background: var(--soft-bg); }
+  .plan-item-left { min-width: 0; flex: 1 1 auto; }
+  .plan-item-name { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .plan-item-cycle { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .plan-item-price { font-weight: 700; font-size: 14px; white-space: nowrap; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+  .trial-toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: var(--space); font-size: 15px; }
+  .trial-toggle-row input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
-  .cat-edit-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 4px;
-    border-bottom: 1px solid var(--divider-color);
-    min-width: 0;
-  }
+  /* ---- 設定 ---- */
+  .settings-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--divider-color); flex-wrap: wrap; min-width: 0; }
+  .settings-row:first-child { padding-top: 0; }
+  .settings-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .settings-row .st-text { flex: 1 1 160px; min-width: 0; }
+  .settings-row .st-label { font-weight: 600; font-size: 15px; }
+  .settings-row .st-desc { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  .settings-row .btn { flex: none; }
+  .cat-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--divider-color); min-width: 0; }
   .cat-edit-row .cat-name { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
-  .cat-edit-row button {
-    border: none;
-    background: var(--del-soft-bg);
-    color: var(--text);
-    border-radius: var(--radius-sm);
-    padding: 6px 10px;
-    font-size: 13px;
-    cursor: pointer;
-    flex: 0 0 auto;
-  }
-  .add-cat-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .add-cat-row { display: flex; gap: 8px; margin-top: 12px; }
   .add-cat-row input { margin-bottom: 0; flex: 1; min-width: 0; }
-  .add-cat-row button {
-    border: none;
-    background: var(--accent2);
-    color: var(--on-accent2);
-    border-radius: var(--radius-md);
-    padding: 0 16px;
-    font-weight: bold;
-    cursor: pointer;
-    flex: 0 0 auto;
-  }
-
-  .file-btn {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    border-radius: var(--radius-md);
-    border: 2px solid var(--border-color);
-    background: var(--surface-soft);
-    color: var(--text);
-    font-size: 15px;
-    text-align: center;
-    margin-bottom: 12px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-  .file-btn.export { background: var(--success-soft-bg); border-color: var(--success-soft-border); }
-  .file-btn.import { background: var(--info-soft-bg); border-color: var(--info-soft-border); }
-  .file-btn.danger { background: var(--danger-soft-bg); border-color: var(--danger-soft-border); color: var(--danger); }
-
+  .add-cat-row .btn { flex: none; min-height: 46px; }
   .sync-notice {
-    font-size: 12px;
-    color: var(--sub);
-    background: var(--warn-soft-bg);
-    border: 1px solid var(--warn-soft-border);
-    border-radius: var(--radius-sm);
-    padding: 8px 10px;
-    margin-bottom: var(--space);
+    font-size: 12px; color: var(--sub);
+    background: var(--warn-soft-bg); border: 1px solid var(--warn-soft-border);
+    border-radius: var(--radius-sm); padding: 6px 10px; margin: 10px 0 0;
   }
-  .list-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .list-top-row #lastSyncLabel { font-size: 12px; color: var(--sub); }
-  .list-top-row #syncRefreshBtn {
-    flex: 0 0 auto;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    border: 2px solid var(--border-color);
-    background: var(--surface-soft);
-    color: var(--text);
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .sync-btn-row { display: flex; gap: 8px; margin-bottom: 12px; }
-  .sync-btn-row .file-btn { flex: 1; margin-bottom: 0; }
-  #syncStatus {
-    font-size: 12px;
-    color: var(--sub);
-    margin-bottom: 12px;
-    white-space: pre-line;
-    line-height: 1.5;
-  }
+  #syncNoticeSettings { margin: 0 0 12px; }
+  #syncStatus { font-size: 12px; color: var(--sub); margin-bottom: 12px; white-space: pre-line; line-height: 1.5; overflow-wrap: anywhere; }
+  #syncStatus:empty { display: none; }
   #syncStatus.error { color: var(--danger); }
   #syncStatus.ok { color: var(--accent2); }
+  html[data-theme="dark"] #syncStatus.ok { color: var(--accent); }
+  .footer-note { text-align: center; color: var(--sub); font-size: 11px; margin-top: 6px; }
 
   .toast {
-    position: fixed;
-    bottom: calc(88px + var(--safe-b));
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(40,40,40,0.9);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-size: 13px;
-    opacity: 0;
-    transition: all 0.25s ease;
-    z-index: 100;
-    pointer-events: none;
-    max-width: 80%;
-    text-align: center;
+    position: fixed; left: 50%; bottom: calc(88px + var(--safe-b)); z-index: 400;
+    max-width: min(88vw, 420px); padding: 10px 16px; border-radius: 14px;
+    background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; text-align: center;
+    box-shadow: var(--shadow); pointer-events: none;
+    opacity: 0; transform: translate(-50%, 12px);
+    transition: opacity .22s ease, transform .3s var(--ease-out);
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .modal-overlay {
-    position: fixed; inset: 0;
-    background: var(--modal-overlay);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    padding: 20px;
+    position: fixed; inset: 0; background: var(--modal-overlay);
+    display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
   }
   .modal-overlay.show { display: flex; }
   .modal-box {
-    background: var(--card);
-    color: var(--text);
-    border-radius: var(--radius);
-    padding: 20px;
-    max-width: 320px;
-    width: 100%;
-    text-align: center;
+    background: var(--card); color: var(--text); border: 1px solid var(--border-color);
+    border-radius: var(--radius-card); box-shadow: var(--shadow);
+    padding: 20px; max-width: 320px; width: 100%; text-align: center;
   }
-  .modal-box p { font-size: 15px; margin-bottom: 18px; white-space: pre-line; }
-  .modal-box.wide { max-width: 340px; text-align: left; max-height: 76vh; overflow-y: auto; }
+  .modal-box p { font-size: 15px; margin: 0 0 18px; white-space: pre-line; }
   .modal-actions { display: flex; gap: 10px; }
-  .modal-actions button {
-    flex: 1;
-    padding: 10px;
-    border-radius: var(--radius-sm);
-    border: none;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .modal-actions .cancel-btn { background: var(--surface-soft); color: var(--text); }
-  .modal-actions .confirm-btn { background: var(--danger); color: #fff; font-weight: bold; }
+  .modal-actions .btn { flex: 1; }
 
   #weeklyView, #monthlyView { display: none; }
 
-  .day-group, .week-group { margin-top: 16px; }
-  .day-group:first-child, .week-group:first-child { margin-top: 0; }
-
-  .day-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 10px 6px 6px;
-    border-bottom: 2px solid var(--divider-color);
-  }
-  .day-head-date { font-size: 14px; font-weight: bold; color: var(--text); }
-  .day-head-total { font-size: 13px; font-weight: bold; color: var(--accent); white-space: nowrap; }
-  .week-group .section-title { margin: 10px 6px 8px; }
-
   #ptrIndicator {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    max-width: 480px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 0;
-    padding: 10px 16px;
-    padding-top: calc(var(--safe-t) + 10px);
-    background: var(--bg);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: bold;
-    text-align: center;
-    transform: translateY(-100%);
-    z-index: 30;
-    pointer-events: none;
+    position: fixed; top: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
+    padding: 10px 16px; padding-top: calc(var(--safe-t) + 10px);
+    background: var(--bg); color: var(--accent);
+    font-size: 13px; font-weight: 600; text-align: center;
+    transform: translateY(-100%); z-index: 30; pointer-events: none;
   }
-  #ptrIndicator .ptr-spinner {
-    flex: 0 0 auto;
-    width: 20px;
-    height: 20px;
-    animation: ptr-spin 0.8s linear infinite;
-  }
-  @keyframes ptr-spin {
-    to { transform: rotate(360deg); }
-  }
+  #ptrIndicator .ptr-spinner { flex: 0 0 auto; width: 20px; height: 20px; animation: ptr-spin 0.8s linear infinite; }
+  @keyframes ptr-spin { to { transform: rotate(360deg); } }
+  .spin svg { animation: ptr-spin 0.8s linear infinite; }
 
-  /* ==== UI統一（筋トレアプリ準拠 / UI Arc） ==== */
-  button { transition: transform .15s cubic-bezier(.2,.7,.3,1), background .18s cubic-bezier(.2,.7,.3,1), color .18s cubic-bezier(.2,.7,.3,1); }
-  button:active { transform: scale(0.97); }
-  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* ---- 動き（単語帳に合わせて控えめ） ---- */
+  button, .chip, .genre-chip, .svc-card, .plan-item {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .14s var(--ease-out);
+  }
+  button:active, .chip:active, .svc-card:active, .plan-item:active { transform: scale(0.97); }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
-    button:active { transform: none; }
+    button:active, .chip:active, .svc-card:active, .plan-item:active { transform: none; }
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
 </style>
@@ -852,10 +563,9 @@
 <div id="app">
   <header class="topbar">
     <div class="topbar-row">
-      <span class="topbar-spacer" aria-hidden="true"></span>
       <div class="title-wrap"><div class="topbar-title">かんたん家計簿</div><div class="title-cap" aria-hidden="true">HOUSEHOLD BUDGET</div></div>
       <button type="button" class="icon-btn" id="settingsBtn" aria-label="設定" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -866,17 +576,27 @@
   <main>
     <!-- 入力画面 -->
     <section class="screen active" id="screen-input">
-      <div class="card" id="inputLauncherCard">
-        <div class="section-title">ショートカットで記録</div>
-        <div id="syncNotice" class="sync-notice" style="display:none;">ショートカット連携が未設定です（設定画面で連携URLを入力）</div>
-        <p class="launcher-desc">ショートカットが開きます。金額などを入力すると裏で記録されます</p>
-        <button type="button" id="launchShortcutBtn">入力する</button>
+      <div class="card compact" id="inputLauncherCard">
+        <div class="launcher-row">
+          <div class="launcher-text">
+            <div class="section-title">ショートカットで記録</div>
+            <p class="launcher-desc">iPhoneのショートカットから記録します</p>
+          </div>
+          <button type="button" class="btn sm" id="launchShortcutBtn">入力する</button>
+        </div>
+        <div id="syncNotice" class="sync-notice" style="display:none;">連携URLが未設定です（設定で入力）</div>
       </div>
       <div class="card" id="inputEditCard">
         <div class="edit-header-row">
-          <span class="section-title" id="inputFormTitle" style="margin:0;">この画面で入力する</span>
-          <button type="button" class="file-btn" id="cancelEditBtn" style="display:none;">キャンセル</button>
+          <span class="section-title" id="inputFormTitle">この画面で入力する</span>
+          <button type="button" class="btn sm" id="cancelEditBtn" style="display:none;">キャンセル</button>
         </div>
+        <label class="field-label" for="amount">金額（円）</label>
+        <div class="amount-field">
+          <span class="yen-sign">¥</span>
+          <input type="number" id="amount" inputmode="numeric" placeholder="0">
+        </div>
+
         <div class="field-row two-col">
           <div class="field-col">
             <label class="field-label" for="date">日付</label>
@@ -894,92 +614,97 @@
         <label class="field-label" for="place">購入場所</label>
         <input type="text" id="place" placeholder="例：コンビニ">
 
-        <label class="field-label" for="amount">金額（円）</label>
-        <div class="amount-field">
-          <span class="yen-sign">¥</span>
-          <input type="number" id="amount" inputmode="numeric" placeholder="0">
-        </div>
-
         <label class="field-label">支払い方法</label>
-        <div class="btn-group" id="payMethodGroup"></div>
+        <div class="chip-row small" id="payMethodGroup"></div>
 
         <label class="field-label">カテゴリ</label>
-        <div class="btn-group" id="categoryGroup"></div>
+        <div class="chip-row small" id="categoryGroup"></div>
 
-        <button id="addBtn">記録する</button>
+        <button type="button" class="btn primary block lg" id="addBtn">記録する</button>
       </div>
     </section>
 
     <!-- 一覧画面 -->
     <section class="screen" id="screen-list">
-      <div class="card">
-        <div class="month-switch">
-          <button id="listPrevMonth" aria-label="前の月"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <div class="card" id="listHomeCard">
+        <div class="month-nav">
+          <button type="button" class="nav-btn" id="listPrevMonth" aria-label="前の月"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
           <span class="month-label" id="listMonthLabel"></span>
-          <button id="listNextMonth" aria-label="次の月"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+          <button type="button" class="nav-btn" id="listNextMonth" aria-label="次の月"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+          <button type="button" class="nav-btn" id="syncRefreshBtn" aria-label="更新"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg></button>
         </div>
-        <div id="monthTotal">¥0</div>
-        <div class="total-sub">今月の合計支出</div>
-        <div class="list-top-row">
-          <span id="lastSyncLabel"></span>
-          <button id="syncRefreshBtn" type="button">更新</button>
+        <div class="stat-top">
+          <div class="stat-cell"><div class="num" id="monthTotal">¥0</div><div class="lbl" id="monthTotalLabel">今月の合計</div></div>
+          <div class="stat-cell"><div class="num" id="monthDiff">—</div><div class="lbl">先月比</div></div>
         </div>
-        <div class="btn-group" id="listViewToggle">
-          <div class="choice-btn" data-view="daily">日別</div>
-          <div class="choice-btn" data-view="weekly">週別</div>
-          <div class="choice-btn" data-view="monthly">月別</div>
-        </div>
+        <div class="bar-track" id="monthBarTrack" role="progressbar" aria-label="先月の合計に対する割合" aria-valuemin="0" aria-valuenow="0"><div class="bar-fill" id="monthBar"></div></div>
+        <div class="stat-note" id="monthNote"></div>
+        <div class="stat-meta" id="lastSyncLabel"></div>
+        <button type="button" class="btn primary block lg review-btn" id="listRecordBtn">記録する</button>
       </div>
-      <div class="card" id="dailyView">
-        <div class="section-title">日別の支出</div>
+
+      <h2 class="view-title">支出の一覧</h2>
+      <div class="list-tiles"><div class="chip-row" id="listViewToggle">
+          <button type="button" class="chip" data-view="daily">日別<span class="rest" id="tileSubDaily"></span></button>
+          <button type="button" class="chip" data-view="weekly">週別<span class="rest" id="tileSubWeekly"></span></button>
+          <button type="button" class="chip" data-view="monthly">月別<span class="rest" id="tileSubMonthly"></span></button>
+      </div></div>
+      <div id="dailyView">
         <div id="dailyList"></div>
       </div>
-      <div class="card" id="weeklyView">
+      <div id="weeklyView">
         <div id="weeklyList"></div>
       </div>
       <div class="card" id="monthlyView">
         <div class="section-title">カテゴリ内訳</div>
-        <table class="summary-table" id="monthlyCategoryTable"></table>
+        <div id="monthlyCategoryBars"></div>
       </div>
     </section>
 
     <!-- 集計画面 -->
     <section class="screen" id="screen-stats">
-      <div class="card">
-        <div class="month-switch">
-          <button id="statsPrevMonth" aria-label="前の月"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <div class="card" id="statsHomeCard">
+        <div class="month-nav">
+          <button type="button" class="nav-btn" id="statsPrevMonth" aria-label="前の月"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
           <span class="month-label" id="statsMonthLabel"></span>
-          <button id="statsNextMonth" aria-label="次の月"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+          <button type="button" class="nav-btn" id="statsNextMonth" aria-label="次の月"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="stat-top" style="margin-bottom:0;">
+          <div class="stat-cell"><div class="num" id="statsTotal">¥0</div><div class="lbl" id="statsTotalLabel">今月の合計</div></div>
+          <div class="stat-cell"><div class="num" id="statsDiff">—</div><div class="lbl">先月比</div></div>
         </div>
       </div>
-      <div class="card">
+      <div class="seg" id="statsModeSeg">
+        <button type="button" class="seg-btn selected" data-stats-mode="category">カテゴリ別</button>
+        <button type="button" class="seg-btn" data-stats-mode="payment">支払い方法別</button>
+      </div>
+      <div class="card" id="statsCategoryCard">
         <div class="section-title">カテゴリ別集計</div>
-        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas><div class="chart-center"><div class="num" id="categoryCenterTotal">¥0</div><div class="lbl">合計</div></div></div>
         <table class="summary-table" id="categoryTable"></table>
       </div>
-      <div class="card">
+      <div class="card" id="statsPaymentCard" style="display:none;">
         <div class="section-title">支払い方法別集計</div>
-        <div class="chart-wrap"><canvas id="paymentChart"></canvas></div>
+        <div class="chart-wrap"><canvas id="paymentChart"></canvas><div class="chart-center"><div class="num" id="paymentCenterTotal">¥0</div><div class="lbl">合計</div></div></div>
         <table class="summary-table" id="paymentTable"></table>
       </div>
     </section>
 
     <!-- サブスク管理画面 -->
     <section class="screen" id="screen-subsc">
-      <div class="card">
+      <div class="card sub-hero">
+        <div class="lbl">月あたりの合計（概算）</div>
         <div id="subMonthly">¥0</div>
-        <div class="total-sub">月あたりの合計（概算）</div>
-        <div id="subYearly">¥0</div>
-        <div class="total-sub">年あたりの合計（概算）</div>
+        <div class="sub-yearly-row">年あたり <span id="subYearly">¥0</span></div>
       </div>
+      <h2 class="view-title">登録中のサブスク</h2>
       <div class="card">
-        <div class="section-title">登録中のサブスク</div>
         <div id="subList"></div>
       </div>
 
       <div class="card" id="subFormCard">
-        <button type="button" class="sub-add-btn" id="subAddBtn">＋ サブスクを追加</button>
-        <div class="section-title">手動で登録</div>
+        <button type="button" class="btn primary block lg sub-add-btn" id="subAddBtn">＋ サブスクを追加</button>
+        <div class="form-sub-title">または手動で登録</div>
         <label class="field-label" for="subName">サービス名</label>
         <input type="text" id="subName" placeholder="例：動画配信サービス">
 
@@ -998,7 +723,7 @@
             </select>
           </div>
           <div class="field-col">
-            <label class="field-label" for="subDate">基準日（次回計算用）</label>
+            <label class="field-label" for="subDate">基準日</label>
             <input type="date" id="subDate">
           </div>
         </div>
@@ -1006,13 +731,13 @@
         <label class="field-label" for="subPay">支払い方法</label>
         <select id="subPay"></select>
 
-        <button id="subSaveBtn">登録する</button>
+        <button type="button" class="btn block" id="subSaveBtn">登録する</button>
       </div>
 
       <div class="card" id="subPicker" style="display:none;">
         <div class="sub-picker-top-row">
-          <button type="button" class="choice-btn" id="subPickerBack">← 戻る</button>
-          <button type="button" class="choice-btn" id="subManualBtn">手動で入力する</button>
+          <button type="button" class="btn sm" id="subPickerBack">戻る</button>
+          <button type="button" class="btn sm" id="subManualBtn">手動で入力する</button>
         </div>
         <div class="section-title">サービスを選択</div>
         <div class="genre-chip-row" id="subGenreChips"></div>
@@ -1021,7 +746,7 @@
 
       <div class="card" id="subPlanPanel" style="display:none;">
         <div class="sub-picker-top-row">
-          <button type="button" class="choice-btn" id="subPlanBack">← 戻る</button>
+          <button type="button" class="btn sm" id="subPlanBack">戻る</button>
         </div>
         <div class="svc-plan-head">
           <div class="svc-logo" id="subPlanLogo"></div>
@@ -1051,81 +776,98 @@
         <label class="field-label" for="subPlanPay">支払い方法</label>
         <select id="subPlanPay"></select>
 
-        <button id="subPlanAddBtn">このプランで追加</button>
+        <button type="button" class="btn primary block lg" id="subPlanAddBtn">このプランで追加</button>
       </div>
     </section>
 
     <!-- 設定画面 -->
     <section class="screen" id="screen-settings">
       <div class="view-title-row">
-        <div class="section-title">設定</div>
-        <button type="button" class="file-btn" id="settingsBackBtn">戻る</button>
+        <h2 class="view-title">設定</h2>
+        <button type="button" class="btn sm" id="settingsBackBtn">戻る</button>
       </div>
       <div class="card">
         <div class="section-title">外観</div>
-        <div class="btn-group" id="themePrefGroup">
-          <div class="choice-btn" data-theme-pref="auto">自動</div>
-          <div class="choice-btn" data-theme-pref="light">ライト</div>
-          <div class="choice-btn" data-theme-pref="dark">ダーク</div>
+        <div class="seg" id="themePrefGroup">
+          <button type="button" class="seg-btn" data-theme-pref="auto">自動</button>
+          <button type="button" class="seg-btn" data-theme-pref="light">ライト</button>
+          <button type="button" class="seg-btn" data-theme-pref="dark">ダーク</button>
         </div>
       </div>
       <div class="card">
         <div class="section-title">スプレッドシート連携</div>
-        <div id="syncNoticeSettings" class="sync-notice" style="display:none;">ショートカット連携が未設定です（設定画面で連携URLを入力）</div>
+        <div id="syncNoticeSettings" class="sync-notice" style="display:none;">連携URLが未設定です（下で入力）</div>
         <label class="field-label" for="syncUrl">連携URL</label>
         <input type="text" id="syncUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off" spellcheck="false">
         <label class="field-label" for="syncToken">合言葉</label>
         <input type="password" id="syncToken" placeholder="合言葉を入力" autocomplete="off" autocapitalize="off" spellcheck="false">
-        <div class="sync-btn-row">
-          <button class="file-btn" id="syncSaveBtn">保存</button>
-          <button class="file-btn" id="syncTestBtn">接続テスト</button>
+        <div class="btn-row">
+          <button type="button" class="btn sm accent" id="syncSaveBtn">保存</button>
+          <button type="button" class="btn sm" id="syncTestBtn">接続テスト</button>
         </div>
         <div id="syncStatus"></div>
-        <button class="file-btn" id="syncMigrateBtn">端末内の記録をシートへ移す</button>
+        <div class="settings-row">
+          <div class="st-text">
+            <div class="st-label">端末内の記録をシートへ移す</div>
+            <div class="st-desc">この端末だけに保存された記録を送ります</div>
+          </div>
+          <button type="button" class="btn sm" id="syncMigrateBtn">移す</button>
+        </div>
       </div>
       <div class="card">
         <div class="section-title">ショートカット起動</div>
         <label class="field-label" for="shortcutNameInput">ショートカット名</label>
         <input type="text" id="shortcutNameInput" placeholder="家計簿に記録" autocomplete="off">
-        <button class="file-btn" id="shortcutNameSaveBtn">保存</button>
-        <div style="color:var(--sub);font-size:12px;margin-top:8px;">入力タブの「入力する」で起動するショートカットの名前です。未設定時は「家計簿に記録」を使います。</div>
+        <div class="btn-row" style="margin-bottom:6px;">
+          <button type="button" class="btn sm accent" id="shortcutNameSaveBtn">保存</button>
+        </div>
+        <div class="section-sub">入力タブの「入力する」で起動するショートカットの名前です。未設定時は「家計簿に記録」を使います。</div>
       </div>
       <div class="card">
         <div class="section-title">カテゴリ編集</div>
         <div id="categoryEditList"></div>
         <div class="add-cat-row">
           <input type="text" id="newCategoryInput" placeholder="新しいカテゴリ名">
-          <button id="addCategoryBtn">追加</button>
+          <button type="button" class="btn accent" id="addCategoryBtn">追加</button>
         </div>
       </div>
       <div class="card">
         <div class="section-title">データ出力・入力</div>
-        <button class="file-btn export" id="exportBtn">CSVを書き出す</button>
-        <button class="file-btn import" id="importBtn">CSVを読み込む</button>
-        <input type="file" id="importFile" accept=".csv" style="display:none;">
-        <button class="file-btn danger" id="clearAllBtn">全データを削除</button>
+        <div class="settings-row">
+          <div class="st-text"><div class="st-label">CSVを書き出す</div><div class="st-desc">すべての記録をCSVで保存します</div></div>
+          <button type="button" class="btn sm" id="exportBtn">書き出す</button>
+        </div>
+        <div class="settings-row">
+          <div class="st-text"><div class="st-label">CSVを読み込む</div><div class="st-desc">書き出したCSVから記録を追加します</div></div>
+          <button type="button" class="btn sm" id="importBtn">読み込む</button>
+          <input type="file" id="importFile" accept=".csv" style="display:none;">
+        </div>
+        <div class="settings-row">
+          <div class="st-text"><div class="st-label">全データを削除</div><div class="st-desc">記録とカテゴリ設定を消します（元に戻せません）</div></div>
+          <button type="button" class="btn sm danger-fill" id="clearAllBtn">削除</button>
+        </div>
       </div>
-      <div style="text-align:center;color:var(--sub);font-size:11px;margin-top:4px;">サブスク料金: 2026年11月1日時点の公式情報をもとに作成。最新の金額は各公式サイトで確認してください</div>
-      <div style="text-align:center;color:var(--sub);font-size:11px;margin-top:4px;">v2026.11.15b</div>
+      <div class="footer-note">サブスク料金: 2026年11月1日時点の公式情報をもとに作成。最新の金額は各公式サイトで確認してください</div>
+      <div class="footer-note">v2026.12.02a</div>
     </section>
   </main>
 
-  <nav class="tabbar">
-    <button class="tab-btn active" data-screen="input" aria-label="入力"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>入力</button>
-    <button class="tab-btn" data-screen="list" aria-label="一覧"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>一覧</button>
-    <button class="tab-btn" data-screen="stats" aria-label="集計"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>集計</button>
-    <button class="tab-btn" data-screen="subsc" aria-label="サブスク"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>サブスク</button>
+  <nav class="tabbar" id="tabbar" aria-label="メイン">
+    <button class="tab-btn active" data-screen="input" aria-label="入力"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>入力</button>
+    <button class="tab-btn" data-screen="list" aria-label="一覧"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>一覧</button>
+    <button class="tab-btn" data-screen="stats" aria-label="集計"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>集計</button>
+    <button class="tab-btn" data-screen="subsc" aria-label="サブスク"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>サブスク</button>
   </nav>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal-overlay" id="confirmModal">
   <div class="modal-box">
     <p id="confirmMsg">本当に削除しますか？</p>
     <div class="modal-actions">
-      <button class="cancel-btn" id="confirmCancel">キャンセル</button>
-      <button class="confirm-btn" id="confirmOk">削除する</button>
+      <button type="button" class="btn cancel-btn" id="confirmCancel">キャンセル</button>
+      <button type="button" class="btn danger-fill confirm-btn" id="confirmOk">削除する</button>
     </div>
   </div>
 </div>
@@ -1172,8 +914,9 @@
     var pref = loadThemePref();
     var group = document.getElementById("themePrefGroup");
     if (!group) return;
-    Array.prototype.forEach.call(group.querySelectorAll(".choice-btn"), function (btn) {
+    Array.prototype.forEach.call(group.querySelectorAll(".seg-btn"), function (btn) {
       btn.classList.toggle("selected", btn.getAttribute("data-theme-pref") === pref);
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-pref") === pref ? "true" : "false");
     });
   }
 
@@ -1188,7 +931,9 @@
   var INPUT_PAY_ORDER = ["aeon", "rakuten", "jcb", "cash", "paypay"];
   var DEFAULT_PAY_ID = "aeon";
   var DEFAULT_CATEGORIES = ["食費", "日用品", "交通", "娯楽", "サブスク", "その他"];
-  var CHART_COLORS = ["#0A84FF", "#4ecdc4", "#ffd166", "#6a89cc", "#c56cf0", "#78e08f", "#f8a5c2", "#596275"];
+  // カテゴリの色（並び順で固定）。支払い方法は PAY_COLORS で意味を固定し、現金をブランド緑にしない
+  var CHART_COLORS = ["#1EA981", "#4C9BE8", "#F2B544", "#9B7FD4", "#E7798B", "#5CC6C0", "#C08A5B", "#8C979D"];
+  var PAY_COLORS = { aeon: "#9B7FD4", rakuten: "#E36A5D", jcb: "#4C7FD9", cash: "#C9A24A", paypay: "#F08A3E" };
 
   function stripEmoji(s) {
     return String(s == null ? "" : s).replace(/[\p{Extended_Pictographic}️‍]/gu, "").trim();
@@ -1205,6 +950,7 @@
     return CHART_COLORS[idx % CHART_COLORS.length];
   }
   function colorForPay(id) {
+    if (PAY_COLORS[id]) return PAY_COLORS[id];
     var idx = PAY_METHODS.findIndex(function (p) { return p.id === id; });
     if (idx === -1) idx = hashIndex(id);
     return CHART_COLORS[idx % CHART_COLORS.length];
@@ -1436,8 +1182,7 @@
     categories: loadCategories(),
     selectedPay: DEFAULT_PAY_ID,
     selectedCategory: null,
-    listMonth: todayMonthKey(),
-    statsMonth: todayMonthKey(),
+    month: todayMonthKey(), // 一覧と集計で共有する「現在の月」
     listView: loadListView(),
     editingId: null,
     pendingDeleteId: null,
@@ -1573,23 +1318,41 @@
   dateInput.value = todayStr();
   timeInput.value = currentTimeStr();
 
+  // 直前に選んだ支払い・カテゴリ（同一セッションのメモリのみ。localStorage には保存しない）
+  var lastPick = { pay: DEFAULT_PAY_ID, category: null };
+
+  function buildTile(mainText, subText, selected, onPick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (selected ? " selected" : "");
+    b.setAttribute("aria-pressed", selected ? "true" : "false");
+    b.appendChild(document.createTextNode(mainText));
+    if (subText) {
+      var sub = document.createElement("span");
+      sub.className = "rest";
+      sub.textContent = subText;
+      b.appendChild(sub);
+    }
+    b.addEventListener("click", onPick);
+    return b;
+  }
+  // 「カード（イオン）」→ ["カード", "イオン"] の2行に分ける
+  function splitPayLabel(label) {
+    var m = String(label).match(/^(.+?)（(.+)）$/);
+    return m ? [m[1], m[2]] : [label, ""];
+  }
+
   function renderPayGroup() {
     payGroup.innerHTML = "";
     INPUT_PAY_ORDER.forEach(function (id) {
       var pm = PAY_METHODS.find(function (p) { return p.id === id; });
       if (!pm || pm.hidden) return;
-      var b = document.createElement("div");
-      b.className = "choice-btn" + (state.selectedPay === pm.id ? " selected" : "");
-      var dot = document.createElement("span");
-      dot.className = "dot";
-      dot.style.background = colorForPay(pm.id);
-      b.appendChild(dot);
-      b.appendChild(document.createTextNode(stripEmoji(pm.label)));
-      b.addEventListener("click", function () {
+      var parts = splitPayLabel(stripEmoji(pm.label));
+      payGroup.appendChild(buildTile(parts[0], parts[1], state.selectedPay === pm.id, function () {
         state.selectedPay = pm.id;
+        if (!state.editingId) lastPick.pay = pm.id;
         renderPayGroup();
-      });
-      payGroup.appendChild(b);
+      }));
     });
   }
 
@@ -1599,18 +1362,11 @@
       state.selectedCategory = state.categories[0] || "";
     }
     state.categories.forEach(function (cat) {
-      var b = document.createElement("div");
-      b.className = "choice-btn" + (state.selectedCategory === cat ? " selected" : "");
-      var dot = document.createElement("span");
-      dot.className = "dot";
-      dot.style.background = colorForCategory(cat);
-      b.appendChild(dot);
-      b.appendChild(document.createTextNode(stripEmoji(cat)));
-      b.addEventListener("click", function () {
+      catGroup.appendChild(buildTile(stripEmoji(cat), "", state.selectedCategory === cat, function () {
         state.selectedCategory = cat;
+        if (!state.editingId) lastPick.category = cat;
         renderCategoryGroup();
-      });
-      catGroup.appendChild(b);
+      }));
     });
   }
 
@@ -1620,8 +1376,8 @@
     itemInput.value = "";
     placeInput.value = "";
     amountInput.value = "";
-    state.selectedPay = DEFAULT_PAY_ID;
-    state.selectedCategory = state.categories[0] || "";
+    state.selectedPay = lastPick.pay || DEFAULT_PAY_ID;
+    state.selectedCategory = (lastPick.category && state.categories.includes(lastPick.category)) ? lastPick.category : (state.categories[0] || "");
     state.editingId = null;
     addBtn.textContent = "記録する";
     renderPayGroup();
@@ -1641,6 +1397,7 @@
     if (!amount || amount <= 0) { showToast("金額を入力してください"); return; }
 
     var recordTime = date + " " + time;
+    if (!state.editingId) { lastPick.pay = state.selectedPay; lastPick.category = state.selectedCategory; }
     var payload = {
       date: date,
       time: recordTime,
@@ -1699,11 +1456,27 @@
   var listMonthLabel = document.getElementById("listMonthLabel");
   var monthTotalEl = document.getElementById("monthTotal");
 
+  // 線アイコン（SVG）。UI に絵文字は使わない
+  var ICON_PATHS = {
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>'
+  };
+  function iconButton(kind, label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "icon-only" + (kind === "trash" ? " del" : "");
+    b.setAttribute("aria-label", label);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON_PATHS[kind] + "</svg>";
+    b.addEventListener("click", function (e) { e.stopPropagation(); onClick(); });
+    return b;
+  }
+
   function slideAnimate(el, delta) {
     if (!el) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.style.transition = "none";
     el.style.opacity = "0";
-    el.style.transform = "translateX(" + (delta > 0 ? "16px" : "-16px") + ")";
+    el.style.transform = "translateX(" + (delta > 0 ? "12px" : "-12px") + ")";
     el.offsetHeight;
     el.style.transition = "transform 0.2s ease, opacity 0.2s ease";
     el.style.opacity = "1";
@@ -1717,8 +1490,9 @@
     slideAnimate(el, delta);
   }
 
+  // 一覧と集計は同じ state.month を表示する。どちらで月を変えても両方に反映
   function changeListMonth(delta) {
-    state.listMonth = shiftMonth(state.listMonth, delta);
+    state.month = shiftMonth(state.month, delta);
     refreshListScreen();
     animateListSwitch(delta);
   }
@@ -1731,13 +1505,24 @@
   });
 
   document.getElementById("syncRefreshBtn").addEventListener("click", function () {
-    if (!isSyncConfigured()) { showToast("連携設定が未設定です"); return; }
     var btn = this;
+    if (!isSyncConfigured()) {
+      refreshAllScreens();
+      showToast("表示を更新しました（連携は未設定）");
+      return;
+    }
     btn.disabled = true;
-    syncRefresh().then(function () { btn.disabled = false; });
+    btn.classList.add("spin");
+    syncRefresh().then(function () { btn.disabled = false; btn.classList.remove("spin"); });
   });
 
-  document.getElementById("listViewToggle").querySelectorAll(".choice-btn").forEach(function (btn) {
+  document.getElementById("listRecordBtn").addEventListener("click", function () {
+    showScreen("input");
+    var card = document.getElementById("inputEditCard");
+    if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("listViewToggle").querySelectorAll(".chip").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.listView = btn.getAttribute("data-view");
       saveListView(state.listView);
@@ -1746,8 +1531,10 @@
   });
 
   function updateListViewVisibility() {
-    document.getElementById("listViewToggle").querySelectorAll(".choice-btn").forEach(function (b) {
-      b.classList.toggle("selected", b.getAttribute("data-view") === state.listView);
+    document.getElementById("listViewToggle").querySelectorAll(".chip").forEach(function (b) {
+      var on = b.getAttribute("data-view") === state.listView;
+      b.classList.toggle("selected", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     document.getElementById("dailyView").style.display = state.listView === "daily" ? "" : "none";
     document.getElementById("weeklyView").style.display = state.listView === "weekly" ? "block" : "none";
@@ -1759,7 +1546,71 @@
     renderDailyView();
     renderWeeklyView();
     renderMonthlyView();
+    renderListTileSubs();
     updateListViewVisibility();
+  }
+
+  function recordsOfMonth(key) {
+    return state.records.filter(function (r) { return monthKeyOf(r.date) === key; });
+  }
+  function sumAmount(list) {
+    return list.reduce(function (s, r) { return s + r.amount; }, 0);
+  }
+  function monthTotalLabelText(key) {
+    if (key === todayMonthKey()) return "今月の合計";
+    return parseInt(key.split("-")[1], 10) + "月の合計";
+  }
+  // 今月合計・先月比（一覧・集計の両方で使う）
+  function monthComparison(key) {
+    var cur = sumAmount(recordsOfMonth(key));
+    var prevKey = shiftMonth(key, -1);
+    var prevList = recordsOfMonth(prevKey);
+    var prev = sumAmount(prevList);
+    var diff = cur - prev;
+    var diffText = "—";
+    if (prev > 0 || prevList.length) {
+      diffText = diff === 0 ? "±¥0" : (diff > 0 ? "+" : "−") + formatYen(Math.abs(diff));
+    }
+    return { cur: cur, prev: prev, hasPrev: prev > 0, diff: diff, diffText: diffText, prevMonthNum: parseInt(prevKey.split("-")[1], 10) };
+  }
+  function renderDiffCell(el, cmp) {
+    el.textContent = cmp.diffText;
+    el.classList.toggle("up", cmp.hasPrev && cmp.diff > 0);
+  }
+
+  function renderListHeader() {
+    listMonthLabel.textContent = monthLabel(state.month);
+    var cmp = monthComparison(state.month);
+    monthTotalEl.textContent = formatYen(cmp.cur);
+    document.getElementById("monthTotalLabel").textContent = monthTotalLabelText(state.month);
+    renderDiffCell(document.getElementById("monthDiff"), cmp);
+
+    // バーは「先月の月合計を 100% とした割合」。先月が 0 円ならバーは出さず文言だけ
+    var track = document.getElementById("monthBarTrack");
+    var bar = document.getElementById("monthBar");
+    var note = document.getElementById("monthNote");
+    if (cmp.hasPrev) {
+      var pct = Math.round((cmp.cur / cmp.prev) * 100);
+      track.style.display = "";
+      track.setAttribute("aria-valuenow", String(pct));
+      bar.style.width = Math.min(pct, 100) + "%";
+      bar.classList.toggle("over", pct > 100);
+      var lead = cmp.diff === 0 ? "先月と同じ金額" :
+        "先月より <b>" + formatYen(Math.abs(cmp.diff)) + "</b> " + (cmp.diff < 0 ? "少ない" : "多い");
+      note.innerHTML = lead + "（先月の " + pct + "%）";
+    } else {
+      track.style.display = "none";
+      note.textContent = "先月の記録がありません";
+    }
+  }
+
+  function renderListTileSubs() {
+    var monthRecords = recordsOfMonth(state.month);
+    var weeks = {}, cats = {};
+    monthRecords.forEach(function (r) { weeks[mondayOf(r.date)] = 1; cats[r.category] = 1; });
+    document.getElementById("tileSubDaily").textContent = monthRecords.length + "件";
+    document.getElementById("tileSubWeekly").textContent = Object.keys(weeks).length + "週";
+    document.getElementById("tileSubMonthly").textContent = Object.keys(cats).length + "カテゴリ";
   }
 
   var WEEKDAY_KANJI = ["日", "月", "火", "水", "木", "金", "土"];
@@ -1794,28 +1645,64 @@
     return formatDateStr(d);
   }
 
-  function renderMonthlyView() {
-    var monthRecords = state.records.filter(function (r) { return monthKeyOf(r.date) === state.listMonth; });
+  // カテゴリ内訳を横棒で描く（週別・月別。集計画面の表と見た目を分ける）
+  function renderCategoryBars(container, records) {
+    container.innerHTML = "";
     var byCategory = {};
-    monthRecords.forEach(function (r) {
-      byCategory[r.category] = (byCategory[r.category] || 0) + r.amount;
+    records.forEach(function (r) { byCategory[r.category] = (byCategory[r.category] || 0) + r.amount; });
+    var keys = Object.keys(byCategory).filter(function (k) { return byCategory[k] > 0; })
+      .sort(function (a, b) { return byCategory[b] - byCategory[a]; });
+    if (!keys.length) {
+      container.innerHTML = '<div class="empty-msg">データがありません</div>';
+      return;
+    }
+    var total = keys.reduce(function (s, k) { return s + byCategory[k]; }, 0);
+    keys.forEach(function (k) {
+      var pct = total > 0 ? Math.round((byCategory[k] / total) * 100) : 0;
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      var label = document.createElement("div");
+      label.className = "bar-label";
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.style.background = colorForCategory(k);
+      nm.appendChild(dot);
+      nm.appendChild(document.createTextNode(stripEmoji(k)));
+      var vv = document.createElement("span");
+      vv.className = "vv";
+      vv.innerHTML = "<b>" + formatYen(byCategory[k]) + "</b> ・ " + pct + "%";
+      label.appendChild(nm);
+      label.appendChild(vv);
+      var track = document.createElement("div");
+      track.className = "bar-track";
+      var fill = document.createElement("div");
+      fill.className = "bar-fill";
+      fill.style.setProperty("--bar-color", colorForCategory(k));
+      fill.style.width = pct + "%";
+      track.appendChild(fill);
+      row.appendChild(label);
+      row.appendChild(track);
+      container.appendChild(row);
     });
-    var catLabels = Object.keys(byCategory).filter(function (k) { return byCategory[k] > 0; });
-    var catValues = catLabels.map(function (k) { return byCategory[k]; });
-    renderSummaryTable(
-      document.getElementById("monthlyCategoryTable"),
-      catLabels.map(stripEmoji),
-      catValues,
-      catLabels.map(colorForCategory)
-    );
+  }
+
+  function renderMonthlyView() {
+    renderCategoryBars(document.getElementById("monthlyCategoryBars"), recordsOfMonth(state.month));
   }
 
   function buildListItem(r, metaText) {
     var row = document.createElement("div");
     row.className = "list-item";
+    var main = document.createElement("div");
+    main.className = "li-main";
 
     var left = document.createElement("div");
     left.className = "li-left";
+    left.setAttribute("role", "button");
+    left.setAttribute("tabindex", "0");
+    left.setAttribute("aria-expanded", "false");
     var itemEl = document.createElement("div");
     itemEl.className = "li-item";
     var itemDot = document.createElement("span");
@@ -1829,6 +1716,27 @@
     left.appendChild(itemEl);
     left.appendChild(metaEl);
 
+    // 行タップで詳細（時刻・カテゴリ・場所・支払い）を開く
+    var detail = document.createElement("div");
+    detail.className = "li-detail";
+    var dl = document.createElement("dl");
+    [["日時", formatDayHeading(r.date) + " " + timeOf(r)], ["カテゴリ", stripEmoji(r.category)], ["場所", r.place ? stripEmoji(r.place) : "—"], ["支払い", payLabel(r.payMethod)]]
+      .forEach(function (pair) {
+        var dt = document.createElement("dt"); dt.textContent = pair[0];
+        var dd = document.createElement("dd"); dd.textContent = pair[1];
+        dl.appendChild(dt); dl.appendChild(dd);
+      });
+    detail.appendChild(dl);
+    function toggleDetail() {
+      var open = !row.classList.contains("open");
+      row.classList.toggle("open", open);
+      left.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    left.addEventListener("click", toggleDetail);
+    left.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDetail(); }
+    });
+
     var right = document.createElement("div");
     right.className = "li-right";
     var amountEl = document.createElement("div");
@@ -1837,34 +1745,49 @@
 
     var actions = document.createElement("div");
     actions.className = "li-actions";
-    var editBtn = document.createElement("button");
-    editBtn.textContent = "編集";
-    editBtn.addEventListener("click", function () { startEdit(r.id); });
-    var delBtn = document.createElement("button");
-    delBtn.className = "del-btn";
-    delBtn.textContent = "削除";
-    delBtn.addEventListener("click", function () { requestDelete(r.id); });
-    actions.appendChild(editBtn);
-    actions.appendChild(delBtn);
+    actions.appendChild(iconButton("edit", "編集", function () { startEdit(r.id); }));
+    actions.appendChild(iconButton("trash", "削除", function () { requestDelete(r.id); }));
 
     right.appendChild(actions);
     right.appendChild(amountEl);
 
-    row.appendChild(left);
-    row.appendChild(right);
+    main.appendChild(left);
+    main.appendChild(right);
+    row.appendChild(main);
+    row.appendChild(detail);
     return row;
+  }
+
+  function emptyCard(msg) {
+    var card = document.createElement("div");
+    card.className = "card";
+    var empty = document.createElement("div");
+    empty.className = "empty-msg";
+    empty.textContent = msg;
+    card.appendChild(empty);
+    return card;
+  }
+  function groupHead(dateText, total) {
+    var head = document.createElement("div");
+    head.className = "day-head";
+    var headDate = document.createElement("span");
+    headDate.className = "day-head-date";
+    headDate.textContent = dateText;
+    var headTotal = document.createElement("span");
+    headTotal.className = "day-head-total";
+    headTotal.innerHTML = "合計 <b>" + formatYen(total) + "</b>";
+    head.appendChild(headDate);
+    head.appendChild(headTotal);
+    return head;
   }
 
   function renderDailyView() {
     var dailyList = document.getElementById("dailyList");
-    var monthRecords = state.records.filter(function (r) { return monthKeyOf(r.date) === state.listMonth; });
+    var monthRecords = recordsOfMonth(state.month);
 
     dailyList.innerHTML = "";
     if (!monthRecords.length) {
-      var empty = document.createElement("div");
-      empty.className = "empty-msg";
-      empty.textContent = "この月の記録はまだありません";
-      dailyList.appendChild(empty);
+      dailyList.appendChild(emptyCard("この月の記録はまだありません"));
       return;
     }
 
@@ -1876,41 +1799,23 @@
 
     days.forEach(function (day) {
       var dayRecords = byDay[day].slice().sort(function (a, b) { return timeOf(b).localeCompare(timeOf(a)); });
-      var total = dayRecords.reduce(function (sum, r) { return sum + r.amount; }, 0);
-
       var group = document.createElement("div");
-      group.className = "day-group";
-
-      var head = document.createElement("div");
-      head.className = "day-head";
-      var headDate = document.createElement("span");
-      headDate.className = "day-head-date";
-      headDate.textContent = formatDayHeading(day);
-      var headTotal = document.createElement("span");
-      headTotal.className = "day-head-total";
-      headTotal.textContent = "合計 " + formatYen(total);
-      head.appendChild(headDate);
-      head.appendChild(headTotal);
-      group.appendChild(head);
-
+      group.className = "card day-card day-group";
+      group.appendChild(groupHead(formatDayHeading(day), sumAmount(dayRecords)));
       dayRecords.forEach(function (r) {
         group.appendChild(buildListItem(r, dailyRowMetaText(r)));
       });
-
       dailyList.appendChild(group);
     });
   }
 
   function renderWeeklyView() {
     var weeklyList = document.getElementById("weeklyList");
-    var monthRecords = state.records.filter(function (r) { return monthKeyOf(r.date) === state.listMonth; });
+    var monthRecords = recordsOfMonth(state.month);
 
     weeklyList.innerHTML = "";
     if (!monthRecords.length) {
-      var empty = document.createElement("div");
-      empty.className = "empty-msg";
-      empty.textContent = "この月の記録はまだありません";
-      weeklyList.appendChild(empty);
+      weeklyList.appendChild(emptyCard("この月の記録はまだありません"));
       return;
     }
 
@@ -1924,40 +1829,13 @@
     weekStarts.forEach(function (weekStart) {
       var weekRecords = byWeek[weekStart];
       var weekEnd = addDaysStr(weekStart, 6);
-      var total = weekRecords.reduce(function (sum, r) { return sum + r.amount; }, 0);
-
       var group = document.createElement("div");
-      group.className = "week-group";
-
-      var head = document.createElement("div");
-      head.className = "day-head";
-      var headDate = document.createElement("span");
-      headDate.className = "day-head-date";
-      headDate.textContent = formatDayHeading(weekStart) + "〜" + formatDayHeading(weekEnd);
-      var headTotal = document.createElement("span");
-      headTotal.className = "day-head-total";
-      headTotal.textContent = "合計 " + formatYen(total);
-      head.appendChild(headDate);
-      head.appendChild(headTotal);
-      group.appendChild(head);
-
-      var sectionTitle = document.createElement("div");
-      sectionTitle.className = "section-title";
-      sectionTitle.textContent = "カテゴリ内訳";
-      group.appendChild(sectionTitle);
-
-      var byCategory = {};
-      weekRecords.forEach(function (r) {
-        byCategory[r.category] = (byCategory[r.category] || 0) + r.amount;
-      });
-      var catLabels = Object.keys(byCategory).filter(function (k) { return byCategory[k] > 0; });
-      var catValues = catLabels.map(function (k) { return byCategory[k]; });
-
-      var table = document.createElement("table");
-      table.className = "summary-table";
-      renderSummaryTable(table, catLabels.map(stripEmoji), catValues, catLabels.map(colorForCategory));
-      group.appendChild(table);
-
+      group.className = "card day-card week-card week-group";
+      group.appendChild(groupHead(formatDayHeading(weekStart) + "〜" + formatDayHeading(weekEnd), sumAmount(weekRecords)));
+      var bars = document.createElement("div");
+      bars.className = "bars";
+      renderCategoryBars(bars, weekRecords);
+      group.appendChild(bars);
       weeklyList.appendChild(group);
     });
   }
@@ -1977,12 +1855,6 @@
   function timeOf(r) {
     return ((r.time || "").split(" ")[1]) || "";
   }
-  function renderListHeader() {
-    listMonthLabel.textContent = monthLabel(state.listMonth);
-    var monthRecords = state.records.filter(function (r) { return monthKeyOf(r.date) === state.listMonth; });
-    var total = monthRecords.reduce(function (sum, r) { return sum + r.amount; }, 0);
-    monthTotalEl.textContent = formatYen(total);
-  }
 
   function startEdit(id) {
     var rec = state.records.find(function (r) { return r.id === id; });
@@ -2000,7 +1872,8 @@
     renderCategoryGroup();
     showInputEdit();
     showScreen("input");
-    window.scrollTo(0, 0);
+    var editCard = document.getElementById("inputEditCard");
+    if (editCard && editCard.scrollIntoView) editCard.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
   }
 
   // ---------- 削除確認モーダル ----------
@@ -2065,16 +1938,14 @@
   var paymentTable = document.getElementById("paymentTable");
   var categoryChart = null;
   var paymentChart = null;
+  var statsMode = "category"; // セッション内だけ（新しい localStorage キーは作らない）
 
   function animateStatsSwitch(delta) {
-    document.querySelectorAll("#screen-stats .card").forEach(function (card, idx) {
-      if (idx === 0) return; // 月切替ボタンの行は固定のまま
-      slideAnimate(card, delta);
-    });
+    slideAnimate(document.getElementById(statsMode === "payment" ? "statsPaymentCard" : "statsCategoryCard"), delta);
   }
 
   function changeStatsMonth(delta) {
-    state.statsMonth = shiftMonth(state.statsMonth, delta);
+    state.month = shiftMonth(state.month, delta);
     renderStats();
     animateStatsSwitch(delta);
   }
@@ -2085,10 +1956,30 @@
   document.getElementById("statsNextMonth").addEventListener("click", function () {
     changeStatsMonth(1);
   });
+  document.getElementById("statsModeSeg").addEventListener("click", function (e) {
+    var btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    statsMode = btn.getAttribute("data-stats-mode");
+    renderStats();
+  });
 
   function renderStats() {
-    statsMonthLabel.textContent = monthLabel(state.statsMonth);
-    var monthRecords = state.records.filter(function (r) { return monthKeyOf(r.date) === state.statsMonth; });
+    statsMonthLabel.textContent = monthLabel(state.month);
+    var monthRecords = recordsOfMonth(state.month);
+    var cmp = monthComparison(state.month);
+    document.getElementById("statsTotal").textContent = formatYen(cmp.cur);
+    document.getElementById("statsTotalLabel").textContent = monthTotalLabelText(state.month);
+    renderDiffCell(document.getElementById("statsDiff"), cmp);
+    document.getElementById("categoryCenterTotal").textContent = formatYen(cmp.cur);
+    document.getElementById("paymentCenterTotal").textContent = formatYen(cmp.cur);
+
+    document.querySelectorAll("#statsModeSeg .seg-btn").forEach(function (b) {
+      var on = b.getAttribute("data-stats-mode") === statsMode;
+      b.classList.toggle("selected", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.getElementById("statsCategoryCard").style.display = statsMode === "category" ? "" : "none";
+    document.getElementById("statsPaymentCard").style.display = statsMode === "payment" ? "" : "none";
 
     var byCategory = {};
     state.categories.forEach(function (c) { byCategory[c] = 0; });
@@ -2124,7 +2015,7 @@
       return;
     }
     var thead = document.createElement("tr");
-    thead.innerHTML = "<th>項目</th><th>金額</th><th>割合</th>";
+    thead.innerHTML = "<th>項目</th><th style=\"text-align:right\">金額</th><th style=\"text-align:right\">割合</th>";
     tableEl.appendChild(thead);
     labels.forEach(function (label, i) {
       var tr = document.createElement("tr");
@@ -2134,14 +2025,18 @@
       tableEl.appendChild(tr);
     });
     var totalTr = document.createElement("tr");
-    totalTr.innerHTML = "<td><strong>合計</strong></td><td class=\"num\"><strong>" + formatYen(total) + "</strong></td><td></td>";
+    totalTr.className = "total";
+    totalTr.innerHTML = "<td>合計</td><td class=\"num\">" + formatYen(total) + "</td><td></td>";
     tableEl.appendChild(totalTr);
   }
 
   function renderDonut(canvasId, existingChart, labels, values, colors) {
-    var ctx = document.getElementById(canvasId).getContext("2d");
+    var canvas = document.getElementById(canvasId);
+    var center = canvas.parentNode.querySelector(".chart-center");
     if (existingChart) existingChart.destroy();
-    if (!labels.length) return null;
+    if (center) center.style.display = labels.length ? "" : "none";
+    if (!labels.length || typeof Chart === "undefined") return null;
+    var ctx = canvas.getContext("2d");
     return new Chart(ctx, {
       type: "doughnut",
       data: {
@@ -2156,8 +2051,11 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        cutout: "70%",
+        animation: (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? false : { duration: 400 },
         plugins: {
-          legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 }, color: cssVar("--text") || "#333" } }
+          // 凡例は下の表（色ドット付き）が兼ねる。中央に今月合計を出すため凡例は非表示
+          legend: { display: false }
         }
       }
     });
@@ -2182,7 +2080,7 @@
   var themePrefGroupEl = document.getElementById("themePrefGroup");
   if (themePrefGroupEl) {
     themePrefGroupEl.addEventListener("click", function (e) {
-      var btn = e.target.closest(".choice-btn");
+      var btn = e.target.closest(".seg-btn");
       if (!btn) return;
       setThemePref(btn.getAttribute("data-theme-pref"));
     });
@@ -2283,9 +2181,7 @@
       dot.style.background = colorForCategory(cat);
       nameEl.appendChild(dot);
       nameEl.appendChild(document.createTextNode(stripEmoji(cat)));
-      var delBtn = document.createElement("button");
-      delBtn.textContent = "削除";
-      delBtn.addEventListener("click", function () {
+      var delBtn = iconButton("trash", "「" + stripEmoji(cat) + "」を削除", function () {
         state.pendingDeleteId = cat;
         state.pendingDeleteScreen = "category";
         confirmMsg.textContent = "「" + stripEmoji(cat) + "」を削除しますか？\n（既存の記録のカテゴリ名はそのまま残ります）";
@@ -2917,6 +2813,8 @@
 
       var row = document.createElement("div");
       row.className = "list-item";
+      var main = document.createElement("div");
+      main.className = "li-main";
 
       var left = document.createElement("div");
       left.className = "li-left";
@@ -2925,38 +2823,49 @@
       nameEl.textContent = stripEmoji(s.name);
       var metaEl = document.createElement("div");
       metaEl.className = "li-meta";
+      var cycleTag = document.createElement("span");
+      cycleTag.className = "li-tag";
+      cycleTag.textContent = cycleLabel;
       if (inTrial) {
-        metaEl.textContent = "無料体験中（" + nextLabel + "まで¥0） ・ 終了後" + cycleLabel + " ・ " + payLabel(s.payMethod);
+        metaEl.textContent = "無料体験中（" + nextLabel + "まで¥0）";
       } else {
-        metaEl.textContent = cycleLabel + " ・ 次回 " + nextLabel + "（" + daysLabel + "） ・ " + payLabel(s.payMethod);
+        metaEl.textContent = "次回 " + nextLabel + "（" + daysLabel + "）";
       }
       left.appendChild(nameEl);
       left.appendChild(metaEl);
+      // 2行目: 周期（年額はタグで明示）と支払い方法
+      var tagRow = document.createElement("div");
+      tagRow.className = "li-meta";
+      cycleTag.style.marginLeft = "0";
+      if (inTrial) tagRow.appendChild(document.createTextNode("終了後 "));
+      tagRow.appendChild(cycleTag);
+      tagRow.appendChild(document.createTextNode(" " + payLabel(s.payMethod)));
+      left.appendChild(tagRow);
 
       var right = document.createElement("div");
       right.className = "li-right";
       var amountEl = document.createElement("div");
       amountEl.className = "li-amount";
       amountEl.textContent = inTrial ? formatYen(0) : formatYen(s.amount);
+      var per = document.createElement("small");
+      per.textContent = s.cycle === "yearly" ? "/年" : "/月";
+      amountEl.appendChild(per);
 
       var actions = document.createElement("div");
       actions.className = "li-actions";
-      var editBtn = document.createElement("button");
-      editBtn.className = "sub-edit";
-      editBtn.textContent = "編集";
-      editBtn.addEventListener("click", function () { startSubEdit(s.id); });
-      var delBtn = document.createElement("button");
-      delBtn.className = "del-btn sub-del";
-      delBtn.textContent = "削除";
-      delBtn.addEventListener("click", function () { requestSubDelete(s.id); });
+      var editBtn = iconButton("edit", "編集", function () { startSubEdit(s.id); });
+      editBtn.classList.add("sub-edit");
+      var delBtn = iconButton("trash", "削除", function () { requestSubDelete(s.id); });
+      delBtn.classList.add("sub-del");
       actions.appendChild(editBtn);
       actions.appendChild(delBtn);
 
-      right.appendChild(amountEl);
       right.appendChild(actions);
+      right.appendChild(amountEl);
 
-      row.appendChild(left);
-      row.appendChild(right);
+      main.appendChild(left);
+      main.appendChild(right);
+      row.appendChild(main);
       subListEl.appendChild(row);
     });
   }
@@ -3262,6 +3171,30 @@
     showSubForm();
     renderSubscScreen();
   });
+
+  // ---------- キーボード表示中・入力フォーカス中はタブバーを隠す（単語帳と同じ） ----------
+  var tabbarEl = document.getElementById("tabbar");
+  function isTextEntry(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return true;
+    if (tag !== "INPUT") return false;
+    var t = (el.type || "text").toLowerCase();
+    return ["checkbox", "radio", "file", "button", "submit", "reset", "range", "color"].indexOf(t) === -1;
+  }
+  function keyboardLikelyOpen() {
+    var vv = window.visualViewport;
+    if (!vv) return false;
+    return (window.innerHeight - vv.height * vv.scale) > 120;
+  }
+  function updateTabbarVisibility() {
+    if (!tabbarEl) return;
+    var hide = isTextEntry(document.activeElement) || keyboardLikelyOpen();
+    tabbarEl.classList.toggle("is-hidden", hide);
+  }
+  document.addEventListener("focusin", updateTabbarVisibility);
+  document.addEventListener("focusout", function () { setTimeout(updateTabbarVisibility, 60); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", updateTabbarVisibility);
 
   // ---------- 初期描画 ----------
   handleUrlAutoAdd();
